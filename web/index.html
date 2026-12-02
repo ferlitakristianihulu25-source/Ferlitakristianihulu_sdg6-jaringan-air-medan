@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SIG Web SDG 6 — Jaringan Air Bersih Medan</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div><div class="eyebrow">SIG WEB • SDG 6</div><h1>Pemetaan Jaringan Air Bersih</h1><p>Kota Medan — prototipe integrasi data geospasial</p></div>
+  <div class="sdg">6 <span>AIR BERSIH &amp; SANITASI LAYAK</span></div>
+</header>
+<div class="notice"><strong>PERHATIAN — DATA SIMULASI.</strong> Data pipa dan simpul pada prototipe ini dibuat untuk demonstrasi alur kerja, bukan data resmi PDAM Tirtanadi, bukan hasil survei GPS, dan bukan data historis ID74. Jangan gunakan untuk keputusan operasional.</div>
+<main class="layout">
+  <aside class="panel">
+    <h2>Kontrol peta</h2>
+    <label class="searchlabel" for="search">Cari ID / nama simpul</label>
+    <div class="searchrow"><input id="search" placeholder="Contoh: P-NEW-01"><button id="searchBtn">Cari</button></div>
+    <h3>Layer jaringan</h3>
+    <label class="check"><input type="checkbox" id="oldToggle" checked> Pipa lama (simulasi)</label>
+    <label class="check"><input type="checkbox" id="newToggle" checked> Pipa baru (simulasi)</label>
+    <label class="check"><input type="checkbox" id="nodeToggle" checked> Simpul jaringan</label>
+    <h3>Legenda</h3>
+    <div class="legend"><span class="line old"></span> Pipa lama — ilustrasi</div>
+    <div class="legend"><span class="line fresh"></span> Pipa baru — ilustrasi</div>
+    <div class="legend"><span class="dot"></span> Simpul — ilustrasi</div>
+    <h3>Alat</h3>
+    <button class="wide" id="measureBtn">Mulai ukur jarak</button>
+    <button class="wide secondary" id="clearMeasure">Hapus pengukuran</button>
+    <button class="wide secondary" id="locateBtn">Lokasi saya</button>
+    <p id="measureInfo" class="muted">Klik “Mulai ukur jarak”, lalu pilih dua titik pada peta.</p>
+    <h3>Catatan data</h3>
+    <p class="small">Datum ID74 belum didefinisikan karena metadata sumber belum tersedia. WGS84 juga belum mewakili pengukuran GPS nyata. DEM/elevasi belum dimasukkan.</p>
+    <div class="stats"><div><b id="pipeCount">—</b><span>segmen simulasi</span></div><div><b id="nodeCount">—</b><span>simpul simulasi</span></div></div>
+  </aside>
+  <section class="mapwrap"><div id="map" aria-label="Peta interaktif jaringan air bersih"></div><div class="mapcaption">Basemap © OpenStreetMap contributors • Data tematik: simulasi untuk demonstrasi</div></section>
+</main>
+<footer>Proyek pembelajaran SIG • SDG 6 • Lengkapi dengan data resmi/terverifikasi sebelum menyimpulkan kondisi jaringan.</footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="js/app.js"></script>
+</body></html>

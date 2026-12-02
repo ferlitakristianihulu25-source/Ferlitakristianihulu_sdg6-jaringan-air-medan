@@ -1,0 +1,21 @@
+const map=L.map('map').setView([3.589,98.677],13);
+const osm=L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
+const oldLayer=L.geoJSON(null,{style:{color:'#e58a2b',weight:5,opacity:.9},onEachFeature:(f,l)=>l.bindPopup(popup(f.properties,'Pipa lama — SIMULASI'))});
+const newLayer=L.geoJSON(null,{style:{color:'#1679c4',weight:5,opacity:.9,dashArray:'8 5'},onEachFeature:(f,l)=>l.bindPopup(popup(f.properties,'Pipa baru — SIMULASI'))});
+const nodeLayer=L.geoJSON(null,{pointToLayer:(f,latlng)=>L.circleMarker(latlng,{radius:6,color:'#fff',weight:2,fillColor:'#0c9a83',fillOpacity:1}),onEachFeature:(f,l)=>l.bindPopup(popup(f.properties,'Simpul — SIMULASI'))});
+function popup(p,title){return `<b>${title}</b><hr><b>ID:</b> ${p.id||'-'}<br><b>Nama/jenis:</b> ${p.nama||p.jenis||'-'}<br><b>Status:</b> ${p.status_data||'SIMULASI'}<br><b>Catatan:</b> ${p.catatan||p.keterangan||'-'}`;}
+async function load(){try{const [pipes,nodes]=await Promise.all([fetch('data/jaringan_pipa.geojson').then(r=>r.json()),fetch('data/simpul_jaringan.geojson').then(r=>r.json())]);oldLayer.addData({type:'FeatureCollection',features:pipes.features.filter(f=>f.properties.jenis.startsWith('Lama'))});newLayer.addData({type:'FeatureCollection',features:pipes.features.filter(f=>f.properties.jenis.startsWith('Baru'))});nodeLayer.addData(nodes);oldLayer.addTo(map);newLayer.addTo(map);nodeLayer.addTo(map);document.getElementById('pipeCount').textContent=pipes.features.length;document.getElementById('nodeCount').textContent=nodes.features.length;L.control.layers({'OpenStreetMap':osm},{'Pipa lama (simulasi)':oldLayer,'Pipa baru (simulasi)':newLayer,'Simpul (simulasi)':nodeLayer},{collapsed:false}).addTo(map);}catch(e){alert('Data GeoJSON gagal dimuat. Jalankan website melalui server lokal, lihat README.');console.error(e);}}
+load();
+document.getElementById('oldToggle').onchange=e=>toggle(oldLayer,e.target.checked);
+document.getElementById('newToggle').onchange=e=>toggle(newLayer,e.target.checked);
+document.getElementById('nodeToggle').onchange=e=>toggle(nodeLayer,e.target.checked);
+function toggle(layer,on){if(on)map.addLayer(layer);else map.removeLayer(layer);}
+let measuring=false,points=[],measureLine=null,measureMarkers=[];
+document.getElementById('measureBtn').onclick=()=>{measuring=true;points=[];document.getElementById('measureInfo').textContent='Klik dua titik pada peta untuk menghitung jarak garis lurus.';};
+document.getElementById('clearMeasure').onclick=()=>{measuring=false;points=[];if(measureLine)map.removeLayer(measureLine);measureMarkers.forEach(m=>map.removeLayer(m));measureMarkers=[];measureLine=null;document.getElementById('measureInfo').textContent='Pengukuran dihapus.';};
+map.on('click',e=>{if(!measuring)return;points.push(e.latlng);const m=L.circleMarker(e.latlng,{radius:5,color:'#222',fillColor:'#ffdf55',fillOpacity:1}).addTo(map);measureMarkers.push(m);if(points.length===2){const km=map.distance(points[0],points[1])/1000;measureLine=L.polyline(points,{color:'#7b2cbf',weight:3,dashArray:'5 5'}).addTo(map);document.getElementById('measureInfo').textContent=`Jarak garis lurus: ${km.toFixed(3)} km (bukan panjang pipa).`;measuring=false;}});
+document.getElementById('locateBtn').onclick=()=>map.locate({setView:true,maxZoom:16});
+map.on('locationfound',e=>L.marker(e.latlng).addTo(map).bindPopup('Perkiraan lokasi perangkat Anda').openPopup());
+map.on('locationerror',()=>alert('Lokasi tidak tersedia. Izinkan akses lokasi pada browser atau periksa koneksi.'));
+document.getElementById('searchBtn').onclick=()=>{const q=document.getElementById('search').value.trim().toLowerCase();if(!q)return;let found=false;[oldLayer,newLayer,nodeLayer].forEach(layer=>layer.eachLayer(l=>{const p=l.feature.properties;if(Object.values(p).some(v=>String(v).toLowerCase().includes(q))){if(!map.hasLayer(layer))layer.addTo(map);if(l.getBounds)map.fitBounds(l.getBounds().pad(.5));else map.setView(l.getLatLng(),16);l.openPopup();found=true;}}));if(!found)alert('Tidak ditemukan. Coba ID seperti P-NEW-01 atau N-03.');};
+document.getElementById('search').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('searchBtn').click();});

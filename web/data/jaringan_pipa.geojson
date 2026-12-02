@@ -1,0 +1,211 @@
+{
+  "type": "FeatureCollection",
+  "name": "jaringan_pipa_simulasi",
+  "metadata": {
+    "status": "SIMULASI",
+    "note": "Seluruh garis pipa merupakan skema ilustratif. Tidak mewakili jaringan PDAM Tirtanadi.",
+    "crs": "OGC:CRS84 / EPSG:4326"
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "P-OLD-01",
+        "jenis": "Lama (simulasi)",
+        "status": "Data demonstrasi",
+        "catatan": "ID74 belum tersedia; koordinat contoh",
+        "diameter_mm": null,
+        "tahun": null,
+        "status_data": "SIMULASI"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            98.67,
+            3.603
+          ],
+          [
+            98.655,
+            3.592
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "P-OLD-02",
+        "jenis": "Lama (simulasi)",
+        "status": "Data demonstrasi",
+        "catatan": "ID74 belum tersedia; koordinat contoh",
+        "diameter_mm": null,
+        "tahun": null,
+        "status_data": "SIMULASI"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            98.655,
+            3.592
+          ],
+          [
+            98.675,
+            3.589
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "P-NEW-01",
+        "jenis": "Baru (simulasi)",
+        "status": "Data demonstrasi",
+        "catatan": "WGS84 contoh; bukan hasil GPS",
+        "diameter_mm": null,
+        "tahun": null,
+        "status_data": "SIMULASI"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            98.675,
+            3.589
+          ],
+          [
+            98.696,
+            3.59
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "P-OLD-03",
+        "jenis": "Lama (simulasi)",
+        "status": "Data demonstrasi",
+        "catatan": "ID74 belum tersedia; koordinat contoh",
+        "diameter_mm": null,
+        "tahun": null,
+        "status_data": "SIMULASI"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            98.675,
+            3.589
+          ],
+          [
+            98.675,
+            3.575
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "P-NEW-02",
+        "jenis": "Baru (simulasi)",
+        "status": "Data demonstrasi",
+        "catatan": "WGS84 contoh; bukan hasil GPS",
+        "diameter_mm": null,
+        "tahun": null,
+        "status_data": "SIMULASI"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            98.675,
+            3.575
+          ],
+          [
+            98.66,
+            3.58
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "P-NEW-03",
+        "jenis": "Baru (simulasi)",
+        "status": "Data demonstrasi",
+        "catatan": "WGS84 contoh; bukan hasil GPS",
+        "diameter_mm": null,
+        "tahun": null,
+        "status_data": "SIMULASI"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            98.675,
+            3.575
+          ],
+          [
+            98.691,
+            3.58
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "P-NEW-04",
+        "jenis": "Baru (simulasi)",
+        "status": "Data demonstrasi",
+        "catatan": "WGS84 contoh; bukan hasil GPS",
+        "diameter_mm": null,
+        "tahun": null,
+        "status_data": "SIMULASI"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            98.691,
+            3.58
+          ],
+          [
+            98.7,
+            3.57
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "P-OLD-04",
+        "jenis": "Lama (simulasi)",
+        "status": "Data demonstrasi",
+        "catatan": "ID74 belum tersedia; koordinat contoh",
+        "diameter_mm": null,
+        "tahun": null,
+        "status_data": "SIMULASI"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            98.696,
+            3.59
+          ],
+          [
+            98.691,
+            3.58
+          ]
+        ]
+      }
+    }
+  ]
+}
