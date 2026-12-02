@@ -1,0 +1,139 @@
+{
+  "type": "FeatureCollection",
+  "name": "simpul_jaringan_simulasi",
+  "metadata": {
+    "status": "SIMULASI",
+    "note": "Titik ilustratif, bukan lokasi fasilitas atau aset PDAM terverifikasi.",
+    "crs": "OGC:CRS84 / EPSG:4326"
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "N-01",
+        "nama": "Simpul Utara",
+        "keterangan": "Titik simpul jaringan simulasi",
+        "status_data": "SIMULASI"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.67,
+          3.603
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "N-02",
+        "nama": "Simpul Barat",
+        "keterangan": "Titik simpul jaringan simulasi",
+        "status_data": "SIMULASI"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.655,
+          3.592
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "N-03",
+        "nama": "Simpul Tengah",
+        "keterangan": "Titik simpul jaringan simulasi",
+        "status_data": "SIMULASI"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.675,
+          3.589
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "N-04",
+        "nama": "Simpul Timur",
+        "keterangan": "Titik simpul jaringan simulasi",
+        "status_data": "SIMULASI"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.696,
+          3.59
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "N-05",
+        "nama": "Simpul Selatan",
+        "keterangan": "Titik simpul jaringan simulasi",
+        "status_data": "SIMULASI"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.675,
+          3.575
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "N-06",
+        "nama": "Cabang Barat",
+        "keterangan": "Titik simpul jaringan simulasi",
+        "status_data": "SIMULASI"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.66,
+          3.58
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "N-07",
+        "nama": "Cabang Timur",
+        "keterangan": "Titik simpul jaringan simulasi",
+        "status_data": "SIMULASI"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.691,
+          3.58
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "N-08",
+        "nama": "Simpul Tenggara",
+        "keterangan": "Titik simpul jaringan simulasi",
+        "status_data": "SIMULASI"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          98.7,
+          3.57
+        ]
+      }
+    }
+  ]
+}

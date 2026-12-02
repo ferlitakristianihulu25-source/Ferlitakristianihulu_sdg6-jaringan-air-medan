@@ -1,0 +1,45 @@
+{
+  "type": "FeatureCollection",
+  "name": "cakupan_tampilan",
+  "metadata": {
+    "status": "SIMULASI",
+    "note": "Kotak cakupan tampilan peta saja, bukan batas administratif Kota Medan.",
+    "crs": "OGC:CRS84 / EPSG:4326"
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "nama": "Cakupan tampilan studi (perkiraan)",
+        "status_data": "BATAS TAMPILAN, BUKAN BATAS ADMINISTRASI"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              98.645,
+              3.56
+            ],
+            [
+              98.71,
+              3.56
+            ],
+            [
+              98.71,
+              3.615
+            ],
+            [
+              98.645,
+              3.615
+            ],
+            [
+              98.645,
+              3.56
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}
